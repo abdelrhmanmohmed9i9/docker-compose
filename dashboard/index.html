@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Monitoring Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <span class="logo">🐳</span>
+        <div>
+            <h1>DevOps Monitor</h1>
+            <span class="subtitle">Real-time System Dashboard</span>
+        </div>
+    </div>
+    <div class="header-right">
+        <span class="status-dot"></span>
+        <span id="status-text">Connecting...</span>
+        <span class="time" id="clock"></span>
+    </div>
+</header>
+
+<main>
+    <!-- Metrics Cards -->
+    <section class="cards">
+        <div class="card" id="card-cpu">
+            <div class="card-label">CPU Usage</div>
+            <div class="card-value" id="cpu-value">--%</div>
+            <div class="card-bar"><div class="bar-fill" id="cpu-bar"></div></div>
+        </div>
+        <div class="card" id="card-memory">
+            <div class="card-label">Memory Usage</div>
+            <div class="card-value" id="memory-value">--%</div>
+            <div class="card-bar"><div class="bar-fill" id="memory-bar"></div></div>
+        </div>
+        <div class="card" id="card-disk">
+            <div class="card-label">Disk Usage</div>
+            <div class="card-value" id="disk-value">--%</div>
+            <div class="card-bar"><div class="bar-fill" id="disk-bar"></div></div>
+        </div>
+        <div class="card" id="card-requests">
+            <div class="card-label">Total Requests</div>
+            <div class="card-value" id="requests-value">--</div>
+            <div class="card-sub">Tracked by Redis</div>
+        </div>
+    </section>
+
+    <!-- Charts + Logs -->
+    <section class="bottom">
+        <div class="chart-box">
+            <div class="box-title">📈 Metrics History</div>
+            <canvas id="metrics-chart"></canvas>
+        </div>
+        <div class="logs-box">
+            <div class="box-title">📋 Live Logs
+                <span class="log-filter">
+                    <button class="filter-btn active" onclick="filterLogs('ALL')">All</button>
+                    <button class="filter-btn" onclick="filterLogs('INFO')">Info</button>
+                    <button class="filter-btn" onclick="filterLogs('WARNING')">Warn</button>
+                    <button class="filter-btn" onclick="filterLogs('ERROR')">Error</button>
+                </span>
+            </div>
+            <div class="logs-feed" id="logs-feed"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Flask API · Redis · PostgreSQL · Node.js Logger · Nginx · Docker
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

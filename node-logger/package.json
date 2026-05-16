@@ -1,0 +1,13 @@
+{
+  "name": "node-logger",
+  "version": "1.0.0",
+  "description": "Log generator service for DevOps dashboard",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "uuid": "^9.0.0"
+  }
+}
